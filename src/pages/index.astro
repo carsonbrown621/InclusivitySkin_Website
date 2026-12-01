@@ -1,0 +1,12 @@
+---
+// Temporary placeholder home page. Proves the build + deploy pipeline works.
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout>
+  <main style="max-width:var(--max-width);margin:0 auto;padding:4rem 1.5rem;text-align:center;">
+    <img src={`${base}/images/brand/logo-color.png`.replace('//','/')} alt="Inclusivity Skin" width="480" style="margin:0 auto 2rem;" />
+    <h1>Your <em>esti bestie</em> in Meridian.</h1>
+    <p>New website coming soon.</p>
+  </main>
+</BaseLayout>

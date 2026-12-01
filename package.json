@@ -1,0 +1,12 @@
+{
+  "name": "inclusivity-skin",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website for Inclusivity Skin Aesthetics, Meridian, Idaho",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  }
+}

@@ -1,0 +1,31 @@
+/* Brand tokens: Inclusivity Skin. Change colors here and they update everywhere. */
+:root {
+  --cream: #F8F2E8;      /* page background */
+  --blush: #D8BDBA;      /* soft sections, cards */
+  --rose: #BD9191;       /* buttons & accents (use dark text on top) */
+  --rose-deep: #8A5F5F;  /* rose-colored text/links: passes WCAG AA on cream */
+  --gold: #AF9074;       /* from "skin" in the logo: thin lines & details only */
+  --ink: #111111;        /* body text */
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', system-ui, sans-serif;
+
+  --radius: 14px;
+  --max-width: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.1; }
+h1 em, h2 em { color: var(--rose-deep); }
+a { color: var(--rose-deep); }
+img { max-width: 100%; display: block; }
