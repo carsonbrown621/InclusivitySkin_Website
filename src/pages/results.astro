@@ -2,12 +2,13 @@
 // Placeholder until this page is built. See docs/CONTENT-TODO.md.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site.js';
+import { url } from '../lib/url.js';
 ---
 <BaseLayout title="Results">
   <section class="wrap coming-soon">
     <p class="eyebrow">Coming soon</p>
     <h1 set:html={`Before <em>&amp; after.</em>`} />
     <p>Real client results with the service and number of treatments behind each photo. Coming soon.</p>
-    <a class="button button-dark" href={site.bookingUrl}>Book on Vagaro</a>
+    <a class="button button-dark" href={url('book')}>Book now</a>
   </section>
 </BaseLayout>

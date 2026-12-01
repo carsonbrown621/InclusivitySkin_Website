@@ -17,7 +17,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
           return <li><a href={href} aria-current={current === href ? 'page' : undefined}>{item.label}</a></li>;
         })}
       </ul>
-      <a class="button button-dark" href={site.bookingUrl}>Book now</a>
+      <a class="button button-dark" href={url('book')}>Book now</a>
     </nav>
   </div>
 </header>

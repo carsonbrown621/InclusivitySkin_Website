@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site.js';
+import { url } from '../lib/url.js';
 const { title = 'Let’s talk about your goals.', text = 'Meet with Kelsea in Meridian for a free consultation to talk through your skin, your questions, and the options that suit you.' } = Astro.props;
 ---
 <section class="wrap cta-band">
@@ -7,5 +8,5 @@ const { title = 'Let’s talk about your goals.', text = 'Meet with Kelsea in Me
     <h2>{title}</h2>
     <p>{text}</p>
   </div>
-  <a class="button button-dark" href={site.bookingUrl}>Book on Vagaro</a>
+  <a class="button button-dark" href={url('book')}>Book now</a>
 </section>

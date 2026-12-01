@@ -1,0 +1,20 @@
+---
+// Renders Kelsea's Vagaro booking widget from src/data/vagaro-widget.html.
+// The embed code is inserted as-is at build time, so Vagaro's own script runs
+// exactly as Vagaro intends. If the file has no code yet, show a fallback link.
+import widgetCode from '../data/vagaro-widget.html?raw';
+import { site } from '../data/site.js';
+const hasWidget = widgetCode.replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
+---
+<div class="vagaro-frame">
+  {hasWidget ? (
+    <Fragment set:html={widgetCode} />
+  ) : (
+    <div class="vagaro-fallback">
+      <p class="eyebrow">Online booking</p>
+      <h2>Book with Kelsea <em>on Vagaro.</em></h2>
+      <p class="lead">See real-time availability, choose your service and book in a couple of taps.</p>
+      <a class="button button-dark" href={site.bookingUrl} target="_blank" rel="noopener">Open booking</a>
+    </div>
+  )}
+</div>
