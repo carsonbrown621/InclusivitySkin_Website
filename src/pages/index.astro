@@ -1,12 +1,72 @@
 ---
-// Temporary placeholder home page. Proves the build + deploy pipeline works.
 import BaseLayout from '../layouts/BaseLayout.astro';
-const base = import.meta.env.BASE_URL;
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site.js';
+import { url } from '../lib/url.js';
+
+const highlights = [
+  { title: 'Laser', text: 'Laser hair removal, DVL and ClearLift, with a full breakdown of each treatment.', href: 'laser', cta: 'Explore laser' },
+  { title: 'Facials & skin', text: 'Hydrofacials, microneedling, RF microneedling, peels and custom facials.', href: 'services', cta: 'See all services' },
+  { title: 'Real results', text: 'Before-and-after photos with the service and number of treatments behind each.', href: 'results', cta: 'View results' },
+];
 ---
 <BaseLayout>
-  <main style="max-width:var(--max-width);margin:0 auto;padding:4rem 1.5rem;text-align:center;">
-    <img src={`${base}/images/brand/logo-color.png`.replace('//','/')} alt="Inclusivity Skin" width="480" style="margin:0 auto 2rem;" />
-    <h1>Your <em>esti bestie</em> in Meridian.</h1>
-    <p>New website coming soon.</p>
-  </main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">{site.city}</p>
+        <h1 id="hero-title">Your esti <em>bestie.</em></h1>
+        <p class="lead">Results-driven skincare and laser treatments with Kelsea, in an inclusive, judgment-free space where everyone feels welcome.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href={site.bookingUrl}>Book an appointment</a>
+          <a class="button button-outline" href={url('skin-finder')}>Find your treatment</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img
+          src={url('images/kelsea/kelsea-hero-1000.webp')}
+          srcset={`${url('images/kelsea/kelsea-hero-1000.webp')} 1000w, ${url('images/kelsea/kelsea-hero.webp')} 1717w`}
+          sizes="(max-width: 640px) 100vw, 50vw"
+          alt="Kelsea smiling and holding up a phone showing an incoming call from “Your Esti Bestie”"
+          width="1000" height="1500" fetchpriority="high"
+        />
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap section" aria-labelledby="explore-title">
+    <div class="section-intro">
+      <p class="eyebrow">Treatments</p>
+      <h2 id="explore-title">Skin care that’s <em>made for you.</em></h2>
+      <p class="lead">Personalized treatment plans, honest education and real, visible results.</p>
+    </div>
+    <div class="card-grid">
+      {highlights.map((h) => (
+        <a class="card" href={url(h.href)}>
+          <h3>{h.title}</h3>
+          <p>{h.text}</p>
+          <span class="card-cta">{h.cta} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="finder-promo">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The Skin Finder</p>
+        <h2 id="finder-promo" style="margin:.45rem 0 .8rem">Not sure where to <em>start?</em></h2>
+        <p class="lead" style="margin-bottom:1.5rem">Pick your main goal, whether that’s glow, breakouts, dark spots, texture, fine lines or hair removal, and see the treatments Kelsea recommends, with prices.</p>
+        <a class="button button-dark" href={url('skin-finder')}>Try the Skin Finder</a>
+      </div>
+      <div>
+        <p class="eyebrow">Meet Kelsea</p>
+        <h2 style="margin:.45rem 0 .8rem">8+ years of <em>skin expertise.</em></h2>
+        <p class="lead" style="margin-bottom:1.5rem">A Licensed Esthetician and Certified Laser Technician who has trained and worked alongside some of the top injectors in the valley.</p>
+        <a class="text-link" href={url('about')}>Read her story →</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
 </BaseLayout>

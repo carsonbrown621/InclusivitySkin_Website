@@ -1,20 +1,40 @@
 ---
 import '../styles/global.css';
-const { title = 'Inclusivity Skin Aesthetics | Meridian, Idaho', description = 'Laser, facials and advanced skincare in Meridian, Idaho.' } = Astro.props;
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import { site } from '../data/site.js';
+import { url } from '../lib/url.js';
+
+const {
+  title,
+  description = 'Laser hair removal, facials, microneedling and advanced skincare with Kelsea Fretwell in Meridian, Idaho.',
+  showReviews = true,
+} = Astro.props;
+const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name} | ${site.city}`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F8F2E8" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(url('images/kelsea/kelsea-hero-1000.webp'), Astro.site).href} />
+    <link rel="icon" href={url('images/brand/logo-stacked-black.png')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <slot />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    {showReviews && <ReviewStrip />}
+    <Footer />
   </body>
 </html>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import reviews from '../data/reviews.json';
+import { site } from '../data/site.js';
+---
+<BaseLayout title="Reviews" description="What clients say about Kelsea and Inclusivity Skin in Meridian, Idaho." showReviews={false}>
+  <section class="wrap section" aria-labelledby="reviews-title">
+    <div class="section-intro">
+      <p class="eyebrow">Client love</p>
+      <h1 id="reviews-title" style="font-size:clamp(2.8rem,6vw,4.6rem);margin:.45rem 0 .6rem">Kind words from <em>real clients.</em></h1>
+      <p class="lead">Reviews from Google and Vagaro, shared in clients’ own words.</p>
+    </div>
+    <div class="review-grid">
+      {reviews.map((r) => (
+        <figure class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“{r.text}”</blockquote>
+          <figcaption>{r.name} · {r.source}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p style="margin-top:1.5rem"><a class="text-link" href={site.bookingUrl}>See more reviews on Vagaro →</a></p>
+  </section>
+  <CtaBand title="Ready to be next?" />
+</BaseLayout>

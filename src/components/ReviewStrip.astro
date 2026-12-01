@@ -1,0 +1,18 @@
+---
+// Scrolling review ticker shown above the footer on every page.
+// Pauses on hover/focus; becomes a swipeable row for reduced-motion users.
+import reviews from '../data/reviews.json';
+import { url } from '../lib/url.js';
+const featured = reviews.filter((r) => r.featured);
+---
+<section class="review-strip" aria-label="Client reviews">
+  <div class="track">
+    {[...featured, ...featured].map((r, i) => (
+      <a class="review-chip" href={url('reviews')} aria-hidden={i >= featured.length ? 'true' : undefined} tabindex={i >= featured.length ? -1 : undefined} style="text-decoration:none">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>“{r.text}”</p>
+        <span>{r.name}</span>
+      </a>
+    ))}
+  </div>
+</section>

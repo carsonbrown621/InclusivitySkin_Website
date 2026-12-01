@@ -1,0 +1,13 @@
+---
+// Placeholder until this page is built. See docs/CONTENT-TODO.md.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site.js';
+---
+<BaseLayout title="Services">
+  <section class="wrap coming-soon">
+    <p class="eyebrow">Coming soon</p>
+    <h1 set:html={`Every treatment, <em>one page.</em>`} />
+    <p>The full service menu with descriptions is on its way. Until then, you can browse everything Kelsea offers on Vagaro.</p>
+    <a class="button button-dark" href={site.bookingUrl}>Book on Vagaro</a>
+  </section>
+</BaseLayout>

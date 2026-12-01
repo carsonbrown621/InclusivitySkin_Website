@@ -1,0 +1,29 @@
+---
+import { site, nav } from '../data/site.js';
+import { url } from '../lib/url.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <img class="footer-logo" src={url('images/brand/logo-stacked-black.png')} alt={site.shortName} width="2201" height="1224" />
+      <p>Results-driven skincare and laser treatments in a space where everyone feels welcome.</p>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <ul>
+        <li><a href={site.mapsUrl}>{site.address}</a></li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.instagram}>Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        {nav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">© {year} {site.name} · {site.city}</div>
+</footer>
