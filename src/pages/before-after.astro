@@ -1,0 +1,97 @@
+---
+// Before & After gallery. Driven entirely by src/data/before-after.json.
+// To add a photo: drop the image in public/images/before-after/ and add an entry:
+// {
+//   "service": "Hydrofacial",            ← used for the filter buttons
+//   "treatments": 1,                     ← number of treatments (or null)
+//   "image": "hydrofacial-1.jpg",        ← one side-by-side photo, OR use
+//   "before": "x-before.jpg", "after": "x-after.jpg"   ← two separate photos
+//   "note": "3 months on a custom skincare routine",   ← optional caption
+//   "alt": "Cheek texture before and after a hydrofacial"
+// }
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import items from '../data/before-after.json';
+import { url } from '../lib/url.js';
+
+const img = (file) => url(`images/before-after/${file}`);
+const services = [...new Set(items.map((i) => i.service))];
+const treatmentLabel = (n) => (n ? `${n} treatment${n === 1 ? '' : 's'}` : null);
+---
+<BaseLayout title="Before & After" description="Real client results from Inclusivity Skin in Meridian, Idaho, with the service and number of treatments behind each photo.">
+  <section class="wrap section" aria-labelledby="ba-title">
+    <div class="section-intro">
+      <p class="eyebrow">Real results</p>
+      <h1 id="ba-title" style="font-size:clamp(2.8rem,6vw,4.6rem);margin:.45rem 0 .6rem">Before <em>&amp; after.</em></h1>
+      <p class="lead">Real clients, real skin. Each photo shows the service and how many treatments it took. Individual results vary.</p>
+    </div>
+
+    {items.length === 0 ? (
+      <div class="ba-empty">
+        <p class="eyebrow">Coming soon</p>
+        <h2>Results are on their <em>way.</em></h2>
+        <p class="lead">Kelsea’s before-and-after gallery is being added. Check back soon.</p>
+        <a class="button button-dark" href={url('book')}>Book now</a>
+      </div>
+    ) : (
+      <>
+        {services.length > 1 && (
+          <div class="chip-row" role="group" aria-label="Filter by service">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            {services.map((s) => <button class="chip" type="button" data-filter={s} aria-pressed="false">{s}</button>)}
+          </div>
+        )}
+        <div class="ba-grid">
+          {items.map((item) => (
+            <figure class="ba-card" data-service={item.service}>
+              <button class="ba-open" type="button" aria-label={`Enlarge: ${item.alt ?? item.service}`}>
+                {item.image ? (
+                  <img src={img(item.image)} alt={item.alt ?? `${item.service} before and after`} loading="lazy" />
+                ) : (
+                  <span class="ba-pair">
+                    <span><img src={img(item.before)} alt={`Before ${item.service}`} loading="lazy" /><em>Before</em></span>
+                    <span><img src={img(item.after)} alt={`After ${item.service}`} loading="lazy" /><em>After</em></span>
+                  </span>
+                )}
+              </button>
+              <figcaption>
+                <strong>{item.service}</strong>
+                {treatmentLabel(item.treatments) && <span class="ba-count">{treatmentLabel(item.treatments)}</span>}
+                {item.note && <p>{item.note}</p>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </>
+    )}
+  </section>
+
+  <dialog class="lightbox" aria-label="Enlarged photo">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <div class="lightbox-body"></div>
+  </dialog>
+
+  <CtaBand title="Ready for your own after?" />
+</BaseLayout>
+
+<script>
+  // Filter buttons
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.ba-card');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    cards.forEach((card) => { card.hidden = f !== 'all' && card.dataset.service !== f; });
+  }));
+
+  // Tap a photo to enlarge it
+  const dialog = document.querySelector('.lightbox');
+  const body = dialog?.querySelector('.lightbox-body');
+  document.querySelectorAll('.ba-open').forEach((btn) => btn.addEventListener('click', () => {
+    body.innerHTML = btn.innerHTML;
+    body.querySelectorAll('img').forEach((i) => i.removeAttribute('loading'));
+    dialog.showModal();
+  }));
+  dialog?.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>

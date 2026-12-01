@@ -1,18 +1,24 @@
 ---
-// Scrolling review ticker shown above the footer on every page.
+// Scrolling review ticker shown above the footer on every page (except /reviews).
+// This strip is the only way to reach the full Reviews page: every card links there.
 // Pauses on hover/focus; becomes a swipeable row for reduced-motion users.
 import reviews from '../data/reviews.json';
 import { url } from '../lib/url.js';
 const featured = reviews.filter((r) => r.featured);
+const reviewsUrl = url('reviews');
 ---
 <section class="review-strip" aria-label="Client reviews">
+  <a class="review-strip-label" href={reviewsUrl}>★ Loved by clients · Read all reviews →</a>
   <div class="track">
-    {[...featured, ...featured].map((r, i) => (
-      <a class="review-chip" href={url('reviews')} aria-hidden={i >= featured.length ? 'true' : undefined} tabindex={i >= featured.length ? -1 : undefined} style="text-decoration:none">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <p>“{r.text}”</p>
-        <span>{r.name}</span>
-      </a>
-    ))}
+    {[...featured, ...featured].map((r, i) => {
+      const duplicate = i >= featured.length;
+      return (
+        <a class="review-chip" href={reviewsUrl} style="text-decoration:none" aria-hidden={duplicate ? 'true' : undefined} tabindex={duplicate ? -1 : undefined} aria-label={duplicate ? undefined : `Review from ${r.name}. Read all reviews`}>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>“{r.text}”</p>
+          <span>{r.name}</span>
+        </a>
+      );
+    })}
   </div>
 </section>

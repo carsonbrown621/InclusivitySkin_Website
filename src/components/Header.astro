@@ -2,6 +2,7 @@
 import { site, nav } from '../data/site.js';
 import { url } from '../lib/url.js';
 const current = Astro.url.pathname.replace(/\/$/, '');
+const home = url().replace(/\/$/, '');
 ---
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -9,24 +10,69 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     <a class="logo" href={url()} aria-label={`${site.shortName} home`}>
       <img src={url('images/brand/logo-color.png')} alt={site.shortName} width="2378" height="607" />
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <ul id="nav-links">
+    <a class="button button-dark" href={url('book')}>Book now</a>
+  </div>
+  <nav class="nav-bar" aria-label="Main">
+    <div class="wrap nav-scroller">
+      <button class="nav-arrow nav-arrow-left" type="button" aria-label="Scroll menu left" tabindex="-1">‹</button>
+      <ul class="nav-list">
+        <li><a class="nav-link" href={url()} aria-current={current === home ? 'page' : undefined}>Home</a></li>
         {nav.map((item) => {
           const href = url(item.href);
-          return <li><a href={href} aria-current={current === href ? 'page' : undefined}>{item.label}</a></li>;
+          return <li><a class="nav-link" href={href} aria-current={current === href ? 'page' : undefined}>{item.label}</a></li>;
         })}
       </ul>
-      <a class="button button-dark" href={url('book')}>Book now</a>
-    </nav>
-  </div>
+      <button class="nav-arrow nav-arrow-right" type="button" aria-label="Scroll menu right" tabindex="-1">›</button>
+    </div>
+  </nav>
 </header>
 
 <script>
-  const toggle = document.querySelector('.menu-toggle');
-  const links = document.querySelector('#nav-links');
-  toggle?.addEventListener('click', () => {
-    const open = links?.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
+  // Shadow under the header once the page scrolls.
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Nav arrows: only shown when the links don't all fit.
+  const scroller = document.querySelector('.nav-scroller');
+  const list = scroller?.querySelector('.nav-list');
+  const left = scroller?.querySelector('.nav-arrow-left');
+  const right = scroller?.querySelector('.nav-arrow-right');
+
+  function update() {
+    if (!scroller || !list) return;
+    scroller.classList.remove('is-overflowing'); // measure at natural (centered) layout
+    const overflowing = list.scrollWidth > list.clientWidth + 1;
+    scroller.classList.toggle('is-overflowing', overflowing);
+    const max = list.scrollWidth - list.clientWidth;
+    scroller.classList.toggle('can-left', overflowing && list.scrollLeft > 2);
+    scroller.classList.toggle('can-right', overflowing && list.scrollLeft < max - 2);
+  }
+
+  // Each click moves ~70% of the visible bar. Quick repeated clicks stack up
+  // (we track where the last click was heading) instead of cancelling each other.
+  let target = null;
+  let settle;
+  const step = () => Math.max(list.clientWidth * 0.7, 140);
+  function go(direction) {
+    const max = list.scrollWidth - list.clientWidth;
+    const from = target ?? list.scrollLeft;
+    target = Math.min(max, Math.max(0, from + direction * step()));
+    list.scrollTo({ left: target, behavior: 'smooth' });
+  }
+  left?.addEventListener('click', () => go(-1));
+  right?.addEventListener('click', () => go(1));
+  list?.addEventListener('scroll', () => {
+    const max = list.scrollWidth - list.clientWidth;
+    scroller.classList.toggle('can-left', list.scrollLeft > 2);
+    scroller.classList.toggle('can-right', list.scrollLeft < max - 2);
+    clearTimeout(settle);
+    settle = setTimeout(() => { target = null; }, 150); // scrolling finished
+  }, { passive: true });
+  if (scroller) new ResizeObserver(update).observe(scroller); // watch the container, not the list, so padding changes can't loop
+  update();
+
+  // Keep the current page's tab in view when the bar is scrollable.
+  document.querySelector('.nav-link[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 </script>

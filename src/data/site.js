@@ -16,9 +16,8 @@ export const site = {
 export const nav = [
   { label: 'Services', href: 'services' },
   { label: 'Laser', href: 'laser' },
-  { label: 'Results', href: 'results' },
+  { label: 'Before & After', href: 'before-after' },
   { label: 'Skin Finder', href: 'skin-finder' },
-  { label: 'Reviews', href: 'reviews' },
   { label: 'About', href: 'about' },
   { label: 'Payment Plans', href: 'payment-plans' },
   { label: 'Shop', href: 'shop' },
