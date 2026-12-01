@@ -4,6 +4,6 @@ import { defineConfig } from 'astro/config';
 // When Kelsea's custom domain is connected: set `site` to 'https://<her-domain>',
 // delete the `base` line, and add public/CNAME containing just the domain.
 export default defineConfig({
-  site: 'https://YOUR-GITHUB-USERNAME.github.io',
-  base: '/inclusivity-skin',
+  site: 'https://carsonbrown621.github.io',
+  base: '/InclusivitySkin_Website',
 });
