@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import { site } from '../data/site.js';
 import { url } from '../lib/url.js';
+import InstagramLink from '../components/InstagramLink.astro';
 
 const { variant = 'card' } = Astro.props;
 const handle = site.instagramHandle ?? 'inclusivity_skin';
@@ -43,6 +44,11 @@ const hasGlyph = fs.existsSync('public/images/brand/instagram-glyph.png');
   .ig-sub { font-size: .82rem; color: var(--muted); }
   .ig-arrow { margin-left: .4rem; color: var(--rose-deep); transition: transform .2s; }
   .ig-card:hover .ig-arrow { transform: translateX(3px); }
+
+  /* chip: small pill for the home hero */
+  .ig-chip { gap: .45rem; padding: .35rem .85rem .35rem .45rem; background: var(--white); border-radius: 999px; font-size: .85rem; box-shadow: 0 2px 10px -6px rgba(36, 28, 27, .4); }
+  .ig-chip:hover { box-shadow: 0 8px 18px -10px rgba(36, 28, 27, .5); transform: translateY(-1px); }
+  .ig-chip .ig-icon { width: 1.4rem; height: 1.4rem; }
 
   /* inline: footer (dark background) */
   .ig-inline { gap: .5rem; }
