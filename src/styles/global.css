@@ -70,7 +70,7 @@ section[id] { scroll-margin-top: 9rem; }
 .header-inner { min-height: 4.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .logo { display: inline-flex; transition: opacity .15s; }
 .logo:hover { opacity: .8; }
-.logo img { height: 2.5rem; width: auto; }
+.logo img { height: 5.0rem; width: auto; }
 
 /* Full-width bar listing every page. Scrolls sideways on small screens. */
 .nav-bar { border-top: 1px solid var(--line); }
