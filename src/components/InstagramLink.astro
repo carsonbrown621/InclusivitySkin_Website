@@ -11,12 +11,12 @@ import { url } from '../lib/url.js';
 const { variant = 'card' } = Astro.props;
 const handle = site.instagramHandle ?? 'inclusivity_skin';
 const href = `https://www.instagram.com/${handle}/`;
-const hasGlyph = fs.existsSync('public/images/brand/instagram-glyph.svg');
+const hasGlyph = fs.existsSync('public/images/brand/instagram-glyph.png');
 ---
 <a class:list={['ig', `ig-${variant}`]} href={href} target="_blank" rel="noopener" aria-label={`Follow @${handle} on Instagram (opens in a new tab)`}>
   {hasGlyph && (
     <span class="ig-icon" aria-hidden="true">
-      <img src={url('images/brand/instagram-glyph.svg')} alt="" width="28" height="28" />
+      <img src={url('images/brand/instagram-glyph.png')} alt="" width="28" height="28" />
     </span>
   )}
   <span class="ig-text">
@@ -37,7 +37,7 @@ const hasGlyph = fs.existsSync('public/images/brand/instagram-glyph.svg');
   /* card: About page and anywhere it should stand out */
   .ig-card { padding: .8rem 1.1rem .8rem .8rem; background: var(--white); border: 1px solid var(--line); border-radius: 999px; }
   .ig-card:hover { border-color: var(--rose); box-shadow: 0 10px 24px -16px rgba(36, 28, 27, .5); transform: translateY(-2px); }
-  .ig-card .ig-icon { width: 2.6rem; height: 2.6rem; padding: .5rem; border-radius: 50%; background: var(--blush-soft); }
+  .ig-card .ig-icon { width: 2.2rem; height: 2.2rem; }
   .ig-card .ig-text { display: grid; line-height: 1.25; }
   .ig-card .ig-handle { font-size: 1.02rem; }
   .ig-sub { font-size: .82rem; color: var(--muted); }

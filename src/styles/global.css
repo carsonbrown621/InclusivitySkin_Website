@@ -151,7 +151,7 @@ a.card:hover { border-color: var(--rose); transform: translateY(-2px); }
 .card .card-cta { color: var(--rose-deep); font-weight: 500; font-size: .92rem; }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.split img { width: 100%; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 25%; }
+.split > img { width: 100%; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 25%; }
 .prose p + p { margin-top: 1rem; }
 .prose { color: #3d302d; }
 
