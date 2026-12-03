@@ -10,7 +10,8 @@ export const site = {
   phoneHref: 'tel:+12083704074',
   email: 'inclusivityskin@gmail.com',
   bookingUrl: 'https://www.vagaro.com/inclusivityskinllc', // TODO: swap for embedded Vagaro widget on /book
-  instagram: 'https://www.instagram.com/inclusivityskin_aesthetics/',
+  instagram: 'https://www.instagram.com/inclusivity_skin/',
+  instagramHandle: 'inclusivity_skin'
 };
 
 export const nav = [

@@ -1,6 +1,7 @@
 ---
 import { site, nav } from '../data/site.js';
 import { url } from '../lib/url.js';
+import InstagramLink from './InstagramLink.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -15,7 +16,7 @@ const year = new Date().getFullYear();
         <li><a href={site.mapsUrl}>{site.address}</a></li>
         <li><a href={site.phoneHref}>{site.phone}</a></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a href={site.instagram}>Instagram</a></li>
+        <li><InstagramLink variant="inline" /></li>
       </ul>
     </div>
     <div>

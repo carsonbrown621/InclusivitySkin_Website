@@ -1,0 +1,52 @@
+---
+// "@inclusivity_skin" Instagram link with the official Instagram glyph.
+// Glyph file: public/images/brand/instagram-glyph.svg (download it from Meta's
+// Brand Resource Center, see README). If the file isn't there yet, the link
+// still works and just shows the handle.
+// Props:  variant="card" (default, bigger) | "inline" (compact, for the footer)
+import fs from 'node:fs';
+import { site } from '../data/site.js';
+import { url } from '../lib/url.js';
+
+const { variant = 'card' } = Astro.props;
+const handle = site.instagramHandle ?? 'inclusivity_skin';
+const href = `https://www.instagram.com/${handle}/`;
+const hasGlyph = fs.existsSync('public/images/brand/instagram-glyph.svg');
+---
+<a class:list={['ig', `ig-${variant}`]} href={href} target="_blank" rel="noopener" aria-label={`Follow @${handle} on Instagram (opens in a new tab)`}>
+  {hasGlyph && (
+    <span class="ig-icon" aria-hidden="true">
+      <img src={url('images/brand/instagram-glyph.svg')} alt="" width="28" height="28" />
+    </span>
+  )}
+  <span class="ig-text">
+    <span class="ig-handle">@{handle}</span>
+    {variant === 'card' && <span class="ig-sub">Follow along on Instagram</span>}
+  </span>
+  {variant === 'card' && <span class="ig-arrow" aria-hidden="true">→</span>}
+</a>
+
+<style>
+  .ig { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: inherit; transition: transform .15s, background-color .2s, border-color .2s, box-shadow .2s; }
+  .ig:active { transform: scale(.97); }
+  .ig:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+  .ig-icon { display: grid; place-items: center; flex: none; }
+  .ig-icon img { width: 100%; height: 100%; display: block; }
+  .ig-handle { font-weight: 500; letter-spacing: .02em; }
+
+  /* card: About page and anywhere it should stand out */
+  .ig-card { padding: .8rem 1.1rem .8rem .8rem; background: var(--white); border: 1px solid var(--line); border-radius: 999px; }
+  .ig-card:hover { border-color: var(--rose); box-shadow: 0 10px 24px -16px rgba(36, 28, 27, .5); transform: translateY(-2px); }
+  .ig-card .ig-icon { width: 2.6rem; height: 2.6rem; padding: .5rem; border-radius: 50%; background: var(--blush-soft); }
+  .ig-card .ig-text { display: grid; line-height: 1.25; }
+  .ig-card .ig-handle { font-size: 1.02rem; }
+  .ig-sub { font-size: .82rem; color: var(--muted); }
+  .ig-arrow { margin-left: .4rem; color: var(--rose-deep); transition: transform .2s; }
+  .ig-card:hover .ig-arrow { transform: translateX(3px); }
+
+  /* inline: footer (dark background) */
+  .ig-inline { gap: .5rem; }
+  .ig-inline .ig-icon { width: 1.25rem; height: 1.25rem; }
+  .ig-inline .ig-icon img { filter: invert(1); }  /* black glyph → white on the dark footer */
+  .ig-inline:hover .ig-handle { text-decoration: underline; text-underline-offset: .25rem; }
+</style>

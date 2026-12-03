@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { frontmatter, Content } from '../data/about.md';
 import { url } from '../lib/url.js';
+import InstagramLink from '../components/InstagramLink.astro';
 ---
 <BaseLayout title="About Kelsea" description="Meet Kelsea Fretwell, Licensed Esthetician and Certified Laser Technician in Meridian, Idaho.">
   <section class="wrap section">
@@ -13,6 +14,7 @@ import { url } from '../lib/url.js';
         <h1 style="font-size:clamp(2.8rem,6vw,4.6rem);margin:.45rem 0 .4rem">Hi, I’m <em>Kelsea.</em></h1>
         <p class="lead" style="margin-bottom:1.4rem">{frontmatter.title}</p>
         <div class="prose"><Content /></div>
+        <div style="margin-top: 1.6rem;"><InstagramLink /></div>
       </div>
     </div>
   </section>
