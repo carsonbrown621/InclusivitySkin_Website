@@ -9,9 +9,9 @@
 
   /* Brand palette (from Kelsea's swatches) */
   --cream: #F8F2E8;        /* page background */
-  --blush: #D8BDBA;        /* accents, selected states, review strip */
-  --blush-soft: #EEDFDB;   /* hero panel, highlighted cards (tint of blush) */
-  --rose: #BD9191;         /* borders, hover, decorative; never small text */
+  --blush: #C9A3A0;        /* accents, selected states, review strip */
+  --blush-soft: #E3CBC6;   /* hero panel, highlighted cards (tint of blush) */
+  --rose: #A97A7A;         /* borders, hover, decorative; never small text */
   --rose-deep: #7A4E4F;    /* rose-colored TEXT: 6.2:1 on cream, passes WCAG AA */
   --gold: #AF9074;         /* from "skin" in the logo: thin details only */
   --ink: #241C1B;          /* near-black text & dark buttons */
