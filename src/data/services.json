@@ -1,0 +1,112 @@
+{
+  "_note": "Kelsea's service menu, taken from Vagaro on Dec 2, 2026. Edit names, descriptions and prices here. price can be a number (shown as $) or text like \"Free\" or \"From $50\".",
+  "specials": {
+    "title": "December specials",
+    "endsOn": "2026-12-31",
+    "items": [
+      { "name": "Pigment Control Peel ($75 off)", "description": "Lightens and brightens discoloration with no pre-treatment needed. Mild peeling on days 4–7.", "price": 175 },
+      { "name": "Holiday Glow Package", "description": "Radiance Renewal Facial, RDS Peel and O2Glow Facial for dry, dull or breakout-prone skin ($665 value). Includes a free skin analysis.", "price": 525 },
+      { "name": "Goodbye Pigment Package", "description": "5-Berry Pigment Peel, ClearLift Laser Facial and Microneedling for dark spots and uneven tone ($850 value). Includes a free skin analysis.", "price": 700 },
+      { "name": "Clear for Christmas Package", "description": "RDS Peel, Hydrofacial and O2Glow Facial for congested skin or a holiday reset ($630 value). Includes a free skin analysis.", "price": 500 }
+    ]
+  },
+  "categories": [
+    {
+      "id": "facials",
+      "title": "Facials",
+      "items": [
+        { "name": "Hydrofacial", "description": "A 45-minute cleanse, exfoliation, extraction and hydration with no downtime. Great for congested skin, men and teens.", "price": 165 },
+        { "name": "Hydrofacial Package of 4", "description": "Four Hydrofacials for monthly regulars. Save $85.", "price": 575 },
+        { "name": "O2Glow Facial", "description": "An oxygen-infusion facial with a lymphatic massage that hydrates, brightens and de-puffs tired skin.", "price": 165 },
+        { "name": "Radiance Renewal Facial", "description": "Enzyme peel, KNESKO gemstone serums and masks, jade-roller massage and LED light for an all-over glow.", "price": 200 },
+        { "name": "Dermaplane Facial", "description": "Removes dead skin and peach fuzz, with a double cleanse, exfoliation, custom mask and LED.", "price": 85 }
+      ]
+    },
+    {
+      "id": "microneedling",
+      "title": "Microneedling",
+      "items": [
+        { "name": "Traditional Microneedling", "description": "Collagen induction therapy for smoother texture, firmer skin and a healthy glow. Face.", "price": 250 },
+        { "name": "Microneedling Package of 4", "description": "A series of four for results that build with every session. Save $100.", "price": 900 },
+        { "name": "Kelsea’s Glass Skin Protocol", "description": "Kelsea’s signature: microneedling with a VAMP PDRN booster and CO2 Lift Pro mask for repair, firmness and glow. Best in a series of 3–4.", "price": 650 },
+        { "name": "BioPen Advanced Microneedling", "description": "Microneedling, microcurrent and LED in one treatment for texture, firmness and faster recovery.", "price": 300 },
+        { "name": "BioPen Package of 4", "description": "Four BioPen sessions. Save $200, with Cherry payment plans available.", "price": 1000 },
+        { "name": "RF Microneedling: Face", "description": "Radiofrequency energy delivered through microneedles to tighten skin and soften lines and sagging.", "price": 500 },
+        { "name": "RF Microneedling Package of 4", "description": "Four RF microneedling sessions on the face.", "price": 1750 },
+        { "name": "RF Microneedling: Body (one area)", "description": "Skin tightening and stretch-mark improvement on one body area.", "price": 500 }
+      ]
+    },
+    {
+      "id": "peels",
+      "title": "Chemical Peels",
+      "items": [
+        { "name": "5-Berry Pigment Control Peel", "description": "Lightens and brightens pigmentation with no pre-treatment needed. Mild peeling on days 4–7.", "price": 250 },
+        { "name": "RDS Peel (BioRePeel)", "description": "A “no-peel peel” that pairs chemical exfoliation with stem cell factors. Mild flaking, no downtime.", "price": "Ask" },
+        { "name": "RDS Peel + Hydrofacial", "description": "The RDS Peel combined with a Hydrofacial for the ultimate glass-skin combo.", "price": 350 }
+      ]
+    },
+    {
+      "id": "laser-hair-removal",
+      "title": "Laser Hair Removal",
+      "note": "Area packages include 8 treatments. Start with a free consult. Hair must be black, brown or light brown (red, gray and blonde hair aren’t treatable). Not available while pregnant, breastfeeding or on photosensitizing medication. Avoid sun on the area before and after.",
+      "items": [
+        { "name": "Laser Hair Removal Consult", "description": "Required before your first treatment to confirm you’re a candidate and go over pre- and post-care.", "price": "Free" },
+        { "name": "Small Area", "description": "Chin and lip, underarms, happy trail, areolas, bikini line, or feet and toes.", "price": 500 },
+        { "name": "Medium Area", "description": "Full face, neck, Brazilian, shoulders, chest, stomach, lower legs, full butt or half arm.", "price": 1000 },
+        { "name": "Large Area", "description": "Both upper legs, both full arms, full back or full abdomen.", "price": 1500 },
+        { "name": "Extra Large Area", "description": "Both full legs, bikini line to toes.", "price": 2500 },
+        { "name": "Touch-Up: Small Area", "description": "One treatment, for returning clients only.", "price": 75 },
+        { "name": "Touch-Up: Medium Area", "description": "One treatment, for returning clients only.", "price": 150 },
+        { "name": "Touch-Up: Large Area", "description": "One treatment, for returning clients only.", "price": 225 },
+        { "name": "Touch-Up: Extra Large Area", "description": "One treatment on full legs, for returning clients only.", "price": 275 }
+      ]
+    },
+    {
+      "id": "clearlift",
+      "title": "ClearLift Laser",
+      "items": [
+        { "name": "ClearLift Collagen Laser Facial", "description": "The “lunchtime lift”: a gentle, non-ablative laser for fine lines and texture on all skin types, with virtually no downtime.", "price": 300 },
+        { "name": "ClearLift Package of 4", "description": "A series of four for the biggest difference in your skin. Save $200.", "price": 1000 },
+        { "name": "ClearLift for Melasma", "description": "ClearLift focused on treating melasma.", "price": 300 },
+        { "name": "ClearLift on the Body", "description": "Treat one smaller area instead of the full face, such as loose skin around the eyes. Most clients need a series of 4.", "price": "$200–$300" },
+        { "name": "Add-On: Neck", "description": "Add the neck to a ClearLift facial.", "price": 150 },
+        { "name": "Add-On: Neck & Chest", "description": "Add the neck and chest to a ClearLift facial.", "price": 300 }
+      ]
+    },
+    {
+      "id": "pigmentation",
+      "title": "Laser for Pigmentation",
+      "items": [
+        { "name": "Photofacial DYE-VL (IPL)", "description": "Intense pulsed light for sun spots, freckles, melasma, redness, rosacea and facial spider veins.", "price": 300 },
+        { "name": "Photofacial + ClearLift", "description": "Treat red and brown pigment plus fine lines in the same visit. Save $100.", "price": 500 },
+        { "name": "Photofacial 4-Pack", "description": "Four DYE-VL photofacials. Save $200.", "price": 1000 },
+        { "name": "IPL on the Body", "description": "Hands $200, neck and chest from $300, full arms $500. The area needs two weeks of pre-treatment.", "price": "From $200" },
+        { "name": "Cherry Angioma Removal", "description": "Quick, virtually painless removal of small red spots on the skin.", "price": "From $50" }
+      ]
+    },
+    {
+      "id": "lips",
+      "title": "Laser Lip Enhancement",
+      "items": [
+        { "name": "Non-Invasive Lip Enhancement", "description": "A package of 4 ClearLift lip treatments, every 3 weeks, for natural volume, color and definition. Painless, zero downtime.", "price": 500 }
+      ]
+    },
+    {
+      "id": "consults",
+      "title": "Consults",
+      "items": [
+        { "name": "Free In-Person Consult", "description": "Not sure where to start? Talk through your skin, services and questions with Kelsea.", "price": "Free" },
+        { "name": "Free Virtual Consult", "description": "The same consult over FaceTime or Zoom, from any state.", "price": "Free" },
+        { "name": "Advanced AI Skin Analysis", "description": "Imaging that reveals pigment, sun damage, redness, texture and hydration, plus a personalized plan. The $50 goes toward your treatment.", "price": 50 }
+      ]
+    },
+    {
+      "id": "add-ons",
+      "title": "Add-Ons",
+      "items": [
+        { "name": "KNESKO Mask", "description": "A diamond- and gold-infused luxury mask added to any facial.", "price": 30 },
+        { "name": "VAMP PDRN Booster", "description": "A regenerative booster added to microneedling to support repair and hydration.", "price": 300 }
+      ]
+    }
+  ]
+}

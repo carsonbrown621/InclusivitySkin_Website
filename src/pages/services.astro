@@ -1,14 +1,102 @@
 ---
-// Placeholder until this page is built. See docs/CONTENT-TODO.md.
+// Full service menu. All content comes from src/data/services.json.
+// Styles for this page live at the bottom of this file (scoped to this page).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site.js';
+import CtaBand from '../components/CtaBand.astro';
+import menu from '../data/services.json';
 import { url } from '../lib/url.js';
+
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const price = (p) => (typeof p === 'number' ? money.format(p) : p);
+const { specials, categories } = menu;
 ---
-<BaseLayout title="Services">
-  <section class="wrap coming-soon">
-    <p class="eyebrow">Coming soon</p>
-    <h1 set:html={`Every treatment, <em>one page.</em>`} />
-    <p>The full service menu with descriptions is on its way. Until then, you can browse everything Kelsea offers on Vagaro.</p>
-    <a class="button button-dark" href={url('book')}>Book now</a>
+<BaseLayout title="Services & Pricing" description="Every facial, microneedling, peel and laser treatment at Inclusivity Skin in Meridian, Idaho, with prices.">
+  <section class="wrap section menu" aria-labelledby="services-title">
+    <header class="menu-intro">
+      <p class="eyebrow">Services &amp; pricing</p>
+      <h1 id="services-title">The <em>menu.</em></h1>
+      <p class="lead">Every treatment Kelsea offers, with prices. Not sure what to book? Try the <a class="text-link" href={url('skin-finder')}>Skin Finder</a> or start with a free consult.</p>
+    </header>
+
+    <nav class="menu-jump" aria-label="Jump to a category">
+      {categories.map((c) => <a href={`#${c.id}`}>{c.title}</a>)}
+    </nav>
+
+    {specials?.items?.length > 0 && (
+      <section class="menu-group menu-specials" data-ends={specials.endsOn} aria-labelledby="specials">
+        <h2 id="specials">{specials.title}</h2>
+        <ul>
+          {specials.items.map((s) => (
+            <li class="menu-item">
+              <div class="menu-row"><h3>{s.name}</h3><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">{price(s.price)}</span></div>
+              <p>{s.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {categories.map((c) => (
+      <section class="menu-group" id={c.id} aria-labelledby={`${c.id}-title`}>
+        <h2 id={`${c.id}-title`}>{c.title}</h2>
+        {c.note && <p class="menu-note">{c.note}</p>}
+        <ul>
+          {c.items.map((s) => (
+            <li class="menu-item">
+              <div class="menu-row"><h3>{s.name}</h3><span class="menu-dots" aria-hidden="true"></span><span class="menu-price">{price(s.price)}</span></div>
+              <p>{s.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p class="menu-fine">Prices in USD. Final pricing and availability are confirmed when you book. Payment plans are available through Cherry and Affirm.</p>
   </section>
+
+  <CtaBand title="Found your treatment?" text="Book online in a couple of taps, or start with a free consult if you’d like Kelsea’s recommendation." />
 </BaseLayout>
+
+<script>
+  // Hide the monthly specials automatically once they've ended (Boise time).
+  const box = document.querySelector('.menu-specials');
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Boise' }).format(new Date());
+  if (box && box.dataset.ends && today > box.dataset.ends) box.remove();
+</script>
+
+<style>
+  .menu { max-width: 52rem; }
+  .menu-intro h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); margin: .45rem 0 .6rem; }
+
+  /* category shortcuts */
+  .menu-jump { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.6rem 0 2.4rem; }
+  .menu-jump a {
+    padding: .4rem .9rem; border: 1px solid var(--rose); border-radius: 999px; font-size: .88rem;
+    text-decoration: none; background: var(--white); transition: background-color .2s, transform .12s;
+  }
+  .menu-jump a:hover { background: var(--blush-soft); }
+  .menu-jump a:active { transform: scale(.95); }
+
+  .menu-group { margin-bottom: 2.8rem; scroll-margin-top: 9rem; }
+  .menu-group h2 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); padding-bottom: .55rem; border-bottom: 1.5px solid var(--ink); margin-bottom: .4rem; }
+  .menu-group ul { list-style: none; margin: 0; padding: 0; }
+  .menu-note { font-size: .92rem; color: var(--muted); background: var(--blush-soft); border-radius: var(--radius); padding: .75rem 1rem; margin: .8rem 0 .4rem; }
+
+  .menu-item { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .menu-row { display: flex; align-items: baseline; gap: .6rem; }
+  .menu-row h3 { font: 500 1.4rem/1.25 var(--serif); }
+  .menu-dots { flex: 1; min-width: 1.5rem; border-bottom: 1.5px dotted var(--rose); transform: translateY(-.3rem); }
+  .menu-price { font: 500 1.3rem/1.2 var(--serif); white-space: nowrap; }
+  .menu-item p { color: var(--muted); font-size: .97rem; margin-top: .2rem; max-width: 40rem; }
+
+  .menu-specials { background: var(--blush-soft); border-radius: var(--radius-lg); padding: 1.4rem 1.6rem .4rem; }
+  .menu-specials .menu-item:last-child { border-bottom: 0; }
+
+  .menu-fine { color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 640px) {
+    .menu-row h3 { font-size: 1.22rem; }
+    .menu-price { font-size: 1.15rem; }
+    .menu-specials { padding: 1.1rem 1.1rem .2rem; }
+  }
+</style>

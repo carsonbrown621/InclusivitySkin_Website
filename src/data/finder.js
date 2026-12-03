@@ -1,7 +1,7 @@
 // Skin Finder data, ported from Kelsea's ChatGPT service finder.
 // Every match here is chosen by Kelsea ahead of time: no live AI, no surprises.
 // To change a recommendation, price or package, edit this file only.
-// TODO: confirm prices against Vagaro before launch.
+// Prices checked against Vagaro on Dec 2, 2026. Keep in sync with services.json.
 
 export const goals = {
   glow: {
@@ -51,7 +51,7 @@ export const services = {
     detail: 'A non-ablative laser facial to discuss for fine lines, firmness and some uneven tone.' },
   berry: { name: '5-Berry Pigment Peel', price: null, package: 'Ask at consultation',
     detail: 'A peel option to discuss for uneven tone. Ask whether it’s appropriate for your skin before booking.' },
-  micro: { name: 'Traditional Microneedling', price: 250, package: '4 sessions · $800',
+  micro: { name: 'Traditional Microneedling', price: 250, package: '4 sessions · $900',
     detail: 'An option to discuss for the appearance of shallow acne scars, uneven texture and fine lines.' },
   rf: { name: 'RF Microneedling', price: 500, package: 'Ask about a series',
     detail: 'Uses radiofrequency energy with microneedles. Discuss suitability and risks with a licensed health care provider experienced with the device.' },
@@ -61,8 +61,8 @@ export const services = {
 export const areas = {
   small: { label: 'Small', examples: 'Underarms, bikini line, chin and lip', visit: 75, series: 500 },
   medium: { label: 'Medium', examples: 'Brazilian, lower legs, full face', visit: 150, series: 1000 },
-  large: { label: 'Large', examples: 'Upper legs, full arms, full back', visit: 200, series: 1500 },
-  xl: { label: 'Extra large', examples: 'Both full legs', visit: 300, series: 2000 },
+  large: { label: 'Large', examples: 'Upper legs, full arms, full back', visit: 225, series: 1500 },
+  xl: { label: 'Extra large', examples: 'Both full legs', visit: 275, series: 2500 },
   full: { label: 'Full body', examples: 'Confirm included areas at your consultation', visit: null, series: 4500 },
 };
 
