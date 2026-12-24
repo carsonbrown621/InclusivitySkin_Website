@@ -8,7 +8,6 @@ Website for [Inclusivity Skin Aesthetics](https://www.vagaro.com/inclusivityskin
 - **[Astro](https://astro.build)**: static site generator; pages are components, content lives in data files
 - **GitHub Pages + GitHub Actions**: every push to `main` builds and deploys automatically
 - **Vagaro booking widget**: real-time appointment booking without a backend
-- **Stripe Payment Links**: product checkout with shipping-address collection, no server or secret keys on the site
 
 ## Project structure
 ```

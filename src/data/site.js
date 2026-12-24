@@ -21,5 +21,4 @@ export const nav = [
   { label: 'Skin Finder', href: 'skin-finder' },
   { label: 'About', href: 'about' },
   { label: 'Payment Plans', href: 'payment-plans' },
-  { label: 'Shop', href: 'shop' },
 ];
