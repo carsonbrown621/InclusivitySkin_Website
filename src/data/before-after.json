@@ -1,1 +1,170 @@
-[]
+[
+  {
+    "service": "IPL / DYE-VL",
+    "treatments": null,
+    "image": "ipl-dye-vl-1.webp",
+    "layout": "side",
+    "note": null,
+    "alt": "Full face with eyes closed, before and after IPL / DYE-VL"
+  },
+  {
+    "service": "IPL / DYE-VL",
+    "treatments": null,
+    "image": "ipl-dye-vl-2.webp",
+    "layout": "side",
+    "note": null,
+    "alt": "Full face from the front, before and after IPL / DYE-VL"
+  },
+  {
+    "service": "IPL / DYE-VL",
+    "treatments": null,
+    "image": "ipl-dye-vl-3.webp",
+    "layout": "side",
+    "note": null,
+    "alt": "Side of the face and cheek, before and after IPL / DYE-VL"
+  },
+  {
+    "service": "RDS Peel",
+    "treatments": null,
+    "image": "rds-peel-1.webp",
+    "layout": "pairs",
+    "note": null,
+    "alt": "Three views of the same face, each before and after an RDS Peel"
+  },
+  {
+    "service": "RDS Peel",
+    "treatments": null,
+    "image": "rds-peel-2.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Face in profile, before and after an RDS Peel"
+  },
+  {
+    "service": "RDS Peel",
+    "treatments": null,
+    "image": "rds-peel-3.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Cheek and jawline in profile, before and after an RDS Peel"
+  },
+  {
+    "service": "RDS Peel + Microneedling",
+    "treatments": null,
+    "image": "rds-peel-microneedling-1.webp",
+    "layout": "side",
+    "note": null,
+    "alt": "Full face with eyes closed, before and after an RDS Peel with microneedling"
+  },
+  {
+    "service": "Microneedling",
+    "treatments": null,
+    "image": "microneedling-1.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Close view of cheek texture, before and after microneedling"
+  },
+  {
+    "service": "Microneedling",
+    "treatments": null,
+    "image": "microneedling-2.webp",
+    "layout": "side",
+    "note": null,
+    "alt": "Full face with eyes closed, before and after microneedling"
+  },
+  {
+    "service": "RF Microneedling",
+    "treatments": null,
+    "image": "rf-microneedling-3.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Face and jawline in profile, before and after RF microneedling"
+  },
+  {
+    "service": "RF Microneedling",
+    "treatments": null,
+    "image": "rf-microneedling-4.webp",
+    "layout": "side",
+    "note": null,
+    "alt": "Chin and neck from the front, before and after RF microneedling"
+  },
+  {
+    "service": "RF Microneedling",
+    "treatments": null,
+    "image": "rf-microneedling-1.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Abdomen with stretch marks, before and after RF microneedling"
+  },
+  {
+    "service": "RF Microneedling",
+    "treatments": null,
+    "image": "rf-microneedling-2.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Abdomen, before and after RF microneedling"
+  },
+  {
+    "service": "ClearLift",
+    "treatments": null,
+    "image": "clearlift-1.webp",
+    "layout": "diagonal",
+    "note": null,
+    "alt": "Chin and neck, before and after ClearLift"
+  },
+  {
+    "service": "ClearLift Lips",
+    "treatments": null,
+    "image": "clearlift-lips-1.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Close view of lips, before and after ClearLift Lips"
+  },
+  {
+    "service": "ClearLift Lips",
+    "treatments": null,
+    "image": "clearlift-lips-2.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Close view of lips with fine lines, before and after ClearLift Lips"
+  },
+  {
+    "service": "Hydrofacial",
+    "treatments": null,
+    "image": "hydrofacial-1.webp",
+    "layout": "side",
+    "note": null,
+    "alt": "Close view of the nose, before and after a Hydrofacial"
+  },
+  {
+    "service": "Radiance Renewal Facial",
+    "treatments": null,
+    "image": "radiance-renewal-facial-1.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Face in profile, before and after a Radiance Renewal Facial"
+  },
+  {
+    "service": "Custom Skincare Routine",
+    "treatments": null,
+    "image": "custom-skincare-routine-1.webp",
+    "layout": "stack",
+    "note": "3 months on a custom skincare routine",
+    "alt": "Cheek and chin, before and after a custom skincare routine"
+  },
+  {
+    "service": "Laser Hair Removal",
+    "treatments": 4,
+    "image": "laser-hair-removal-2.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Close view of skin before laser hair removal and after 4 sessions"
+  },
+  {
+    "service": "Laser Hair Removal",
+    "treatments": null,
+    "image": "laser-hair-removal-1.webp",
+    "layout": "stack",
+    "note": null,
+    "alt": "Bikini area, before and after laser hair removal"
+  }
+]
